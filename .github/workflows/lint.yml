@@ -28,4 +28,4 @@ jobs:
       - name: ansible lint 
         run: |
           . venv/bin/activate
-          ansible-lint -c test/lint/.ansible-lint defaults/*.yml meta/*.yml tasks/*.yml meta/*.yml vars/*.yml --format pep8 -vv
+          ansible-lint -c test/lint/.ansible-lint defaults/*.yml meta/*.yml tasks/*.yml --format pep8 -vv

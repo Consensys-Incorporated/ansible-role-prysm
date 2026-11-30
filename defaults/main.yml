@@ -11,8 +11,8 @@ prysm_architecture: "amd64"
 _prysm_version: "{{ prysm_version }}"
 
 # Version to install - linux only!
-prysm_download_beacon_url: "https://github.com/prysmaticlabs/prysm/releases/download/{{ _prysm_version }}/beacon-chain-{{ _prysm_version }}-linux-{{prysm_architecture}}"
-prysm_download_validator_url: "https://github.com/prysmaticlabs/prysm/releases/download/{{ _prysm_version }}/validator-{{ _prysm_version }}-linux-{{prysm_architecture}}"
+prysm_download_beacon_url: "https://github.com/prysmaticlabs/prysm/releases/download/{{ _prysm_version }}/beacon-chain-{{ _prysm_version }}-linux-{{ prysm_architecture }}"
+prysm_download_validator_url: "https://github.com/prysmaticlabs/prysm/releases/download/{{ _prysm_version }}/validator-{{ _prysm_version }}-linux-{{ prysm_architecture }}"
 
 # Directory paths
 prysm_base_dir: "/opt/prysm"
@@ -23,8 +23,8 @@ prysm_validator_data_dir: "{{ prysm_base_dir }}/validatorData"
 prysm_config_dir: "/etc/prysm"
 prysm_log_dir: "/var/log/prysm"
 prysm_jwt_auth_file: "/etc/jwt-secret.hex"
-prysm_keys_dir: "{{prysm_config_dir}}/keys"
-prysm_wallet_dir: "{{prysm_config_dir}}/wallet"
+prysm_keys_dir: "{{ prysm_config_dir }}/keys"
+prysm_wallet_dir: "{{ prysm_config_dir }}/wallet"
 prysm_wallet_password_file: ""
 prysm_version_info_file: "{{ prysm_config_dir }}/clc_version"
 prysm_validator_version_info_file: "{{ prysm_config_dir }}/clc_validator_version"
