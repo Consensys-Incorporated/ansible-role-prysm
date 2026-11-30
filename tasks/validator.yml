@@ -2,20 +2,20 @@
 - name: Add basics to the validator cmdline_args
   ansible.builtin.set_fact:
     _prysm_validator_internal_cmdline_args: >
-      {{_prysm_validator_internal_cmdline_args}}
-      --{{prysm_network}}
+      {{ _prysm_validator_internal_cmdline_args }}
+      --{{ prysm_network }}
   when: prysm_network != ""
 
 - name: Add basics to the validator cmdline_args
   ansible.builtin.set_fact:
     _prysm_validator_internal_cmdline_args: >
-      {{_prysm_validator_internal_cmdline_args}}
-      --datadir={{prysm_validator_data_dir}}
+      {{ _prysm_validator_internal_cmdline_args }}
+      --datadir={{ prysm_validator_data_dir }}
       --wallet-dir={{ prysm_wallet_dir }}
       --wallet-password-file={{ prysm_wallet_password_file }}
       --beacon-rpc-provider={{ prysm_validator_beacon_interface }}
-      --suggested-fee-recipient={{prysm_default_fee_recipient}}
-      --verbosity={{prysm_log_level}}
+      --suggested-fee-recipient={{ prysm_default_fee_recipient }}
+      --verbosity={{ prysm_log_level }}
       --log-format=json
       --enable-builder
       --accept-terms-of-use
@@ -24,32 +24,32 @@
 - name: Add metrics to the validator cmdline_args
   ansible.builtin.set_fact:
     _prysm_validator_internal_cmdline_args: >
-      {{_prysm_validator_internal_cmdline_args}}
-      --monitoring-host='{{ prysm_metrics_interface}}'
-      --monitoring-port={{ prysm_validator_metrics_port}}
+      {{ _prysm_validator_internal_cmdline_args }}
+      --monitoring-host='{{ prysm_metrics_interface }}'
+      --monitoring-port={{ prysm_validator_metrics_port }}
   when: prysm_metrics_enabled|bool
 
 - name: Add graffiti to the validator cmdline_args
   ansible.builtin.set_fact:
     _prysm_validator_internal_cmdline_args: >
-      {{_prysm_validator_internal_cmdline_args}}
-      --graffiti='{{prysm_graffiti}}'
+      {{ _prysm_validator_internal_cmdline_args }}
+      --graffiti='{{ prysm_graffiti }}'
   when: prysm_graffiti != ""
 
 - name: Add custom cli args if provided
   ansible.builtin.set_fact:
     _prysm_validator_internal_cmdline_args: >
-      {{_prysm_validator_internal_cmdline_args}}
+      {{ _prysm_validator_internal_cmdline_args }}
       {{ prysm_validator_cmdline_args | join(' ') }}
   when: prysm_validator_cmdline_args != []
 
 - name: Sanitize validator cmdline_args
   ansible.builtin.set_fact:
-    _prysm_validator_internal_cmdline_args: "{{_prysm_validator_internal_cmdline_args | replace('\n', '') | replace('\"', '')}}"
+    _prysm_validator_internal_cmdline_args: "{{ _prysm_validator_internal_cmdline_args | replace('\n', '') | replace('\"', '') }}"
 
 - name: Show validator cmdline_args
   ansible.builtin.debug:
-    msg: "{{_prysm_validator_internal_cmdline_args}}"
+    msg: "{{ _prysm_validator_internal_cmdline_args }}"
 
 - name: Create prysm-validator systemd service
   ansible.builtin.template:
@@ -76,6 +76,6 @@
   ansible.builtin.systemd:
     name: prysm-validator
     state: "{{ prysm_systemd_state }}"
-    enabled: "{{ (prysm_systemd_state!='stopped') | ternary('true', 'false') | bool }}"
+    enabled: "{{ (prysm_systemd_state != 'stopped') | ternary('true', 'false') | bool }}"
   become: true
   when: prysm_state_updates_validator|length > 0
